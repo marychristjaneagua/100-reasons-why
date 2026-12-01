@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 reasons for fred ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050205;
+  color: #ffd1e1;
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 900px);
+  margin: auto;
+  padding: 35px 16px 60px;
+  text-align: center;
+}
+
+header {
+  margin: 35px 0 30px;
+}
+
+h1 {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(38px, 9vw, 65px);
+  margin: 18px 0;
+  color: #ffd4e3;
+  text-shadow: 0 0 15px #ff5caa,
+               0 0 35px #ff248b;
+}
+
+.intro {
+  color: #f4b9ce;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 440px;
+  margin: auto;
+}
+
+.music-box {
+  margin: 30px auto;
+  padding: 22px;
+  max-width: 420px;
+  background: rgba(35, 12, 25, .85);
+  border: 1px solid #71334f;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #a82e642b;
+}
+
+.music-box h3 {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: #ffabc9;
+}
+
+button {
+  border: 1px solid #f58bb2;
+  background: #9c315e;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+  margin: 8px 3px;
+}
+
+button:hover {
+  background: #d44d83;
+  box-shadow: 0 0 15px #ff70a9;
+  transform: translateY(-2px);
+}
+
+.section-title {
+  margin: 55px 0 10px;
+  font-family: 'DM Mono', monospace;
+  color: #ffb5d0;
+  font-size: 18px;
+  text-shadow: 0 0 12px #ff398c;
+}
+
+.counter {
+  font-family: 'DM Mono', monospace;
+  color: #ff9cbe;
+  font-size: 12px;
+  margin: 15px 0 25px;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.note {
+  min-height: 105px;
+  padding: 13px 9px;
+  position: relative;
+  color: #754658;
+  background: #ffe4a9;
+  border-radius: 3px 3px 10px 3px;
+  box-shadow: 3px 5px 12px #0008;
+  cursor: pointer;
+  transform: rotate(var(--rotation));
+  transition: .25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.note:nth-child(3n) {
+  background: #ffd3df;
+  color: #8b4561;
+}
+
+.note:nth-child(3n + 1) {
+  background: #fff0bd;
+  color: #805a42;
+}
+
+.note:nth-child(3n + 2) {
+  background: #eddaef;
+  color: #77527f;
+}
+
+.note::before {
+  content: "♡";
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  font-size: 11px;
+  opacity: .65;
+}
+
+.note:hover {
+  transform: rotate(0deg) scale(1.07);
+  z-index: 3;
+  box-shadow: 0 0 20px #ff85b7;
+}
+
+.note-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  opacity: .65;
+}
+
+.note-text {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.all-button {
+  margin: 30px 0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 10;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-note {
+  width: min(100%, 340px);
+  min-height: 250px;
+  padding: 35px 25px;
+  background: #ffe4a9;
+  color: #754658;
+  border-radius: 5px 5px 18px 5px;
+  box-shadow: 0 0 40px #ff77ad66;
+  animation: pop .3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-note h2 {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.modal-note p {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.modal-note button {
+  margin-top: 25px;
+}
+
+.footer {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #d58ba9;
+  line-height: 2;
+  margin-top: 60px;
+}
+
+/* ENDING PHOTO */
+
+.ending {
+  text-align: center;
+  padding: 80px 20px 100px;
+  color: #ff8fc8;
+}
+
+.ending-photo {
+  display: inline-block;
+  padding: 8px;
+  border: 2px solid #ff8fc8;
+  box-shadow: 0 0 20px #ff4fa3;
+  border-radius: 12px;
+}
+
+.ending-photo img {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
+
+.ending-message {
+  margin-top: 25px;
+  font-size: 22px;
+  text-shadow: 0 0 12px #ff4fa3;
+}
+
+.ending-heart {
+  font-size: 35px;
+  text-shadow: 0 0 15px #ff4fa3;
+}
+
+@media (max-width: 550px) {
+  .notes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+  }
+
+  .note {
+    min-height: 115px;
+  }
+
+  .note-text {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<main>
+
+<header>
+  <h1>fred ♡</h1>
+  <p class="intro">
+    if i could put all the reasons why i admire you
+    into words, i would probably never stop writing.
+    <br><br>
+    so here's a little collection of 100.
+  </p>
+</header>
+
+<div class="music-box">
+  <h3>♫ SOMEDAY — THE RIDLEYS</h3>
+  <p style="font-size:13px; margin-bottom:12px;">
+    The Ridleys — Someday
+  </p>
+  <button onclick="playSong()">
+    ♡ Play Someday
+  </button>
+  <p style="font-size:10px; color:#d99ab4;">
+    a little song for you ♡
+  </p>
+</div>
+
+<h2 class="section-title">
+  100 REASONS WHY I ADMIRE YOU
+</h2>
+
+<p class="intro">
+  every little note holds a reason.
+  click one to read it. ♡
+</p>
+
+<div class="counter" id="counter">
+  100 LITTLE REASONS · 0 OPENED
+</div>
+
+<div class="notes" id="notes"></div>
+
+<div class="all-button">
+  <button onclick="openRandom()">
+    open a random note ♡
+  </button>
+  <button onclick="showAll()">
+    see all 100 reasons
+  </button>
+</div>
+
+<div class="footer">
+  iloveyou3000fred ♡
+  <br>
+  2026
+</div>
+
+<section class="ending">
+  <div class="ending-photo">
+    <img src="fred-pixel.png" alt="A little memory">
+  </div>
+
+  <p class="ending-message">
+    i could admire you forever. ♡
+  </p>
+
+  <span class="ending-heart">♡</span>
+</section>
+
+</main>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-note">
+    <h2 id="modal-title">REASON 01 ♡</h2>
+    <p id="modal-text"></p>
+    <button onclick="closeNote()">close note ♡</button>
+  </div>
+</div>
+
+<script>
+
+// 100 LITTLE REASONS
+
+const reasons = [
+"Your smile can make an ordinary day feel special.",
+"I admire the way you carry yourself.",
+"Your laugh is something I could listen to.",
+"You have a personality worth knowing.",
+"I admire your intelligence.",
+"The way you think about things.",
+"Your sense of humor.",
+"You make little moments memorable.",
+"I admire your kindness.",
+"You have your own way of making people smile.",
+"Your presence is something I appreciate.",
+"I admire how you stay true to yourself.",
+"The little things you do.",
+"Your unique perspective.",
+"The way you express your thoughts.",
+"I admire your determination.",
+"You inspire me to learn more.",
+"Your ability to make me curious.",
+"The way you make conversations interesting.",
+"You are simply someone worth appreciating.",
+"Your dedication to the things you care about.",
+"I admire your confidence.",
+"The way you see the world.",
+"Your thoughtful side.",
+"Your personality stands out to me.",
+"You make me appreciate little moments.",
+"I admire your potential.",
+"The things you are passionate about.",
+"Your individuality.",
+"The way you make people feel included.",
+"I admire your willingness to learn.",
+"Your smile is unforgettable.",
+"The way you laugh at little things.",
+"You have so many things worth discovering.",
+"I admire your creativity.",
+"Your patience.",
+"The way you share your ideas.",
+"You make ordinary days feel less ordinary.",
+"I admire your courage.",
+"Your little habits.",
+"The way you keep being yourself.",
+"I admire your dreams.",
+"Your curiosity about things.",
+"The way you approach challenges.",
+"You have a lot to offer this world.",
+"I admire your efforts.",
+"Your honesty.",
+"The way you make memories.",
+"You have qualities that make you unique.",
+"I admire the person you are becoming.",
+"Your energy.",
+"The way you communicate.",
+"Your ability to make me smile without trying.",
+"I admire your growth.",
+"The way you think differently.",
+"Your small achievements deserve appreciation.",
+"The things you might not notice about yourself.",
+"I admire your resilience.",
+"Your natural humor.",
+"The way you make school days memorable.",
+"Your willingness to help.",
+"I admire your goals.",
+"Your little expressions.",
+"The way you make me curious about you.",
+"Your enthusiasm.",
+"I admire your effort even in small things.",
+"The way you see possibilities.",
+"Your intelligence is something I appreciate.",
+"The way you share your knowledge.",
+"I admire your uniqueness.",
+"Your existence makes this world more interesting.",
+"The way you make me look forward to tomorrow.",
+"Your ability to surprise me.",
+"I admire your ambition.",
+"Your thoughtful words.",
+"The way you handle the things you care about.",
+"Your sense of individuality.",
+"I admire your dedication.",
+"Your little moments of happiness.",
+"The way you make people laugh.",
+"Your willingness to be yourself.",
+"I admire your perspective.",
+"The things that make you, you.",
+"You give me reasons to smile.",
+"I admire your personality more than words can say.",
+"Your presence makes a difference.",
+"The way you inspire my curiosity.",
+"Your dreams deserve to be pursued.",
+"I admire your efforts to improve.",
+"Your little quirks.",
+"The way you make memories without even knowing.",
+"I admire your mind.",
+"You are worth appreciating.",
+"I like discovering new things about you.",
+"You remind me that little things matter.",
+"I admire the person you are, not just what you do.",
+"You are someone I am glad to have met.",
+"And lastly, simply because you're Fred. ♡"
+];
+
+const notesContainer = document.getElementById("notes");
+const opened = new Set();
+
+reasons.forEach((reason, index) => {
+  const note = document.createElement("div");
+  note.className = "note";
+
+  const rotation = Math.random() * 7 - 3.5;
+  note.style.setProperty("--rotation", rotation + "deg");
+
+  note.innerHTML = `
+    <span class="note-number">
+      NOTE ${String(index + 1).padStart(2, "0")}
+    </span>
+    <span class="note-text">
+      ${reason}
+    </span>
+  `;
+
+  note.onclick = () => openNote(index);
+  notesContainer.appendChild(note);
+});
+
+function openNote(index) {
+  opened.add(index);
+
+  document.getElementById("modal-title").innerText =
+    "REASON " + String(index + 1).padStart(2, "0") + " ♡";
+
+  document.getElementById("modal-text").innerText =
+    reasons[index];
+
+  document.getElementById("modal").classList.add("show");
+
+  document.getElementById("counter").innerText =
+    "100 LITTLE REASONS · " + opened.size + " OPENED";
+}
+
+function closeNote() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function closeOutside(event) {
+  if (event.target.id === "modal") closeNote();
+}
+
+function openRandom() {
+  const index = Math.floor(Math.random() * reasons.length);
+  openNote(index);
+}
+
+function showAll() {
+  notesContainer.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// SOMEDAY BY THE RIDLEYS
+
+function playSong() {
+  window.open(
+    "https://open.spotify.com/search/Someday%20The%20Ridleys",
+    "_blank"
+  );
+}
+
+// MOVING GLOWING I LOVE YOU 3000 HEART
+
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+let W, H, progress = 0;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = window.innerWidth;
+  H = window.innerHeight;
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function heart(t) {
+  return {
+    x: 16 * Math.pow(Math.sin(t), 3),
+    y: -(13 * Math.cos(t)
+      - 5 * Math.cos(2*t)
+      - 2 * Math.cos(3*t)
+      - Math.cos(4*t))
+  };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  const scale = Math.min(
+    (W - 35) / 34,
+    (H - 100) / 33,
+    18
+  );
+
+  const cx = W / 2;
+  const cy = H / 2;
+
+  const points = [];
+  const count = 1500;
+  let total = 0;
+
+  for (let i = 0; i <= count; i++) {
+    const p = heart(i / count * Math.PI * 2);
+
+    const point = {
+      x: cx + p.x * scale,
+      y: cy + p.y * scale,
+      distance: total
+    };
+
+    if (points.length) {
+      const prev = points[points.length - 1];
+
+      total += Math.hypot(
+        point.x - prev.x,
+        point.y - prev.y
+      );
+
+      point.distance = total;
+    }
+
+    points.push(point);
+  }
+
+  ctx.font = "bold 11px monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  for (let d = 0; d < total; d += 105) {
+    const target = (d + progress) % total;
+
+    let low = 0;
+    let high = points.length - 1;
+
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+
+      if (points[mid].distance < target) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+
+    const p = points[low];
+
+    ctx.save();
+    ctx.shadowColor = "#ff4d9d";
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = "#ffc0dc";
+
+    ctx.fillText("I love you 3000", p.x, p.y);
+    ctx.restore();
+  }
+
+  progress += 0.65;
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
